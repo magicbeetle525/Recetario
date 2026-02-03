@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio</title>
+    <link rel="stylesheet" href="css/Estillo.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Recetario</h1>
+    </header>
+
+    <section id="lista" class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h2>Seleccione una receta</h2>
+                <!-- Para hacer una barra de busqueda para una lista -->
+                <input type="text" id="Filtro" onkeyup="busqueda()" placeholder="busqueda">
+
+                <!-- hacer que se agreguen elementos en automatico -->
+                <ul>
+                    <li v-for="(valor,index) in receta" :key=index>
+                        <span @click="Select(valor)">
+                            {{valor.nombre}}
+                        </span>
+                    </li>
+                </ul>
+
+
+
+                <h2>Agregue una receta</h2>
+                <!-- para agregar una receta -->
+                <input type="text" v-model="id" placeholder="id"><br>
+                <input type="text" v-model="Nombre" placeholder="Nombre"><br>
+                <input type="text" v-model="Desc" placeholder="Descripcion"><br>
+                <input type="text" v-model="Ing" placeholder="ingrediente">
+                <button @click="AgregarING">agregar</button>
+                <ul>
+                    <li v-for="(i, index) in ingT" :key="index">
+                        {{i}}
+                    </li>
+                </ul>
+
+                <br>
+                <input type="text" v-model="CH" placeholder="chef"><br>
+                <button @click="AgregarReceta">Gardar</button>
+            </div>
+            <br><br>
+
+            <div class="col-md-6">
+                <!-- Columna de Detalle de Receta -->
+                <div style="flex:1;" v-if="selec">
+                    <h3>Detalle de la receta</h3>
+                    <h4>{{ selec.nombre }}</h4>
+                    <p><strong>ID:</strong> {{ selec.ID }}</p>
+                    <p><strong>Descripción:</strong> {{ selec.descripcion }}</p>
+                    <p><strong>Chef:</strong> {{ selec.chef }}</p>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li v-for="(ing, i) in selec.ingredientes" :key="i">{{ ing }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="JS/enlace_malvado.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+
+</html>

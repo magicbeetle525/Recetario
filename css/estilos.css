@@ -1,0 +1,27 @@
+.parrafo{
+    width: 500px;border: 5px solid #204051;
+}
+.fondo1{
+    background-color: azure;
+}
+.fondo2{
+    background-color: crimson;
+}
+.fondo3{
+    background-color: yellow;
+}
+.texto1{
+    color: purple;
+}
+.texto2{
+    color: green;
+}
+.texto3{
+    color: #204051;
+}
+.margen{
+    padding: 10px;margin: 10px;
+}
+#quitar{
+    background-color: #f00;border: none;color: #ffffff;border-radius: 50%;cursor: pointer;
+}
